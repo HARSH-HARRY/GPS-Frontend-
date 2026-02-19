@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel UI - Component Showcase</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Sentinel UI -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--sentinel-font-primary);
+      background: var(--sentinel-bg-primary);
+      color: var(--sentinel-text-primary);
+      padding: var(--sentinel-space-8);
+      line-height: var(--sentinel-leading-normal);
+    }
+    
+    .showcase-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .showcase-header {
+      text-align: center;
+      margin-bottom: var(--sentinel-space-12);
+    }
+    
+    .showcase-logo {
+      font-size: 4rem;
+      margin-bottom: var(--sentinel-space-4);
+    }
+    
+    .showcase-title {
+      font-size: var(--sentinel-text-4xl);
+      font-weight: var(--sentinel-weight-black);
+      background: var(--sentinel-gradient-cyber);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: var(--sentinel-space-2);
+    }
+    
+    .showcase-subtitle {
+      font-size: var(--sentinel-text-lg);
+      color: var(--sentinel-text-secondary);
+    }
+    
+    .showcase-section {
+      margin-bottom: var(--sentinel-space-12);
+    }
+    
+    .section-title {
+      font-size: var(--sentinel-text-2xl);
+      font-weight: var(--sentinel-weight-bold);
+      margin-bottom: var(--sentinel-space-6);
+      padding-bottom: var(--sentinel-space-3);
+      border-bottom: 2px solid var(--sentinel-border-color);
+    }
+    
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--sentinel-space-6);
+    }
+    
+    .component-demo {
+      background: var(--sentinel-bg-glass);
+      backdrop-filter: blur(var(--sentinel-blur-lg));
+      border: 1px solid var(--sentinel-border-color);
+      border-radius: var(--sentinel-radius-lg);
+      padding: var(--sentinel-space-6);
+    }
+    
+    .component-label {
+      font-size: var(--sentinel-text-sm);
+      color: var(--sentinel-text-tertiary);
+      margin-bottom: var(--sentinel-space-3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sentinel-space-3);
+    }
+    
+    .color-palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--sentinel-space-4);
+    }
+    
+    .color-swatch {
+      aspect-ratio: 1;
+      border-radius: var(--sentinel-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--sentinel-text-sm);
+      font-weight: var(--sentinel-weight-semibold);
+      box-shadow: var(--sentinel-shadow-md);
+    }
+    
+    .status-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sentinel-space-3);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="showcase-container">
+    <!-- Header -->
+    <header class="showcase-header">
+      <div class="showcase-logo">🛡️</div>
+      <h1 class="showcase-title">Sentinel UI</h1>
+      <p class="showcase-subtitle">Vigilant. Precise. Secure.</p>
+      <p style="margin-top: var(--sentinel-space-4); color: var(--sentinel-text-tertiary);">
+        A modern design system for mission-critical GPS security monitoring
+      </p>
+    </header>
+
+    <!-- Buttons Section -->
+    <section class="showcase-section">
+      <h2 class="section-title">Buttons</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <div class="component-label">Primary Buttons</div>
+          <div class="button-group">
+            <button class="sentinel-btn sentinel-btn-primary sentinel-btn-ripple">
+              <i class="fas fa-play"></i> Primary
+            </button>
+            <button class="sentinel-btn sentinel-btn-primary sentinel-btn-sm">
+              Small
+            </button>
+            <button class="sentinel-btn sentinel-btn-primary sentinel-btn-lg">
+              Large
+            </button>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Button Variants</div>
+          <div class="button-group">
+            <button class="sentinel-btn sentinel-btn-secondary">
+              <i class="fas fa-satellite"></i> Secondary
+            </button>
+            <button class="sentinel-btn sentinel-btn-ghost">
+              <i class="fas fa-cog"></i> Ghost
+            </button>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Semantic Buttons</div>
+          <div class="button-group">
+            <button class="sentinel-btn sentinel-btn-success">
+              <i class="fas fa-check"></i> Success
+            </button>
+            <button class="sentinel-btn sentinel-btn-danger">
+              <i class="fas fa-exclamation-triangle"></i> Danger
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="showcase-section">
+      <h2 class="section-title">Cards</h2>
+      <div class="component-grid">
+        <div class="sentinel-card">
+          <div class="sentinel-card-header">
+            <i class="fas fa-shield-alt"></i>
+            <span>Standard Card</span>
+          </div>
+          <div class="sentinel-card-body">
+            This is a standard Sentinel card with glassmorphism effect and hover animation.
+          </div>
+        </div>
+        
+        <div class="sentinel-card sentinel-card-glass">
+          <div class="sentinel-card-header">
+            <i class="fas fa-gem"></i>
+            <span>Glass Card</span>
+          </div>
+          <div class="sentinel-card-body">
+            Enhanced glassmorphism with frosted glass appearance.
+          </div>
+        </div>
+        
+        <div class="sentinel-card-gradient">
+          <div class="sentinel-card-gradient-inner">
+            <div class="sentinel-card-header">
+              <i class="fas fa-crown"></i>
+              <span>Gradient Border</span>
+            </div>
+            <div class="sentinel-card-body">
+              Premium card with animated gradient border.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Indicators -->
+    <section class="showcase-section">
+      <h2 class="section-title">Status Indicators</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <div class="component-label">Status Badges</div>
+          <div class="status-grid">
+            <span class="sentinel-status sentinel-status-safe">
+              <span class="sentinel-status-dot sentinel-status-dot-safe"></span>
+              Secure
+            </span>
+            <span class="sentinel-status sentinel-status-warning">
+              <span class="sentinel-status-dot sentinel-status-dot-warning"></span>
+              Monitoring
+            </span>
+            <span class="sentinel-status sentinel-status-danger">
+              <span class="sentinel-status-dot sentinel-status-dot-danger"></span>
+              Threat Detected
+            </span>
+            <span class="sentinel-status sentinel-status-info">
+              <span class="sentinel-status-dot"></span>
+              Information
+            </span>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Notification Badges</div>
+          <div style="display: flex; gap: var(--sentinel-space-4); align-items: center;">
+            <div style="position: relative;">
+              <i class="fas fa-bell" style="font-size: 2rem;"></i>
+              <span class="sentinel-badge" style="position: absolute; top: -8px; right: -8px;">3</span>
+            </div>
+            <div style="position: relative;">
+              <i class="fas fa-envelope" style="font-size: 2rem;"></i>
+              <span class="sentinel-badge sentinel-badge-primary" style="position: absolute; top: -8px; right: -8px;">12</span>
+            </div>
+            <div style="position: relative;">
+              <i class="fas fa-exclamation-triangle" style="font-size: 2rem;"></i>
+              <span class="sentinel-badge sentinel-badge-warning" style="position: absolute; top: -8px; right: -8px;">!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Indicators -->
+    <section class="showcase-section">
+      <h2 class="section-title">Progress Indicators</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <div class="component-label">Linear Progress</div>
+          <div style="display: flex; flex-direction: column; gap: var(--sentinel-space-4);">
+            <div>
+              <div style="margin-bottom: var(--sentinel-space-2); font-size: var(--sentinel-text-sm);">75% Complete</div>
+              <div class="sentinel-progress">
+                <div class="sentinel-progress-bar" style="width: 75%;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="margin-bottom: var(--sentinel-space-2); font-size: var(--sentinel-text-sm);">45% Complete</div>
+              <div class="sentinel-progress">
+                <div class="sentinel-progress-bar" style="width: 45%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Circular Progress</div>
+          <div style="display: flex; justify-content: center;">
+            <div class="sentinel-progress-circular" style="--progress: 75">
+              <div class="sentinel-progress-circular-value">75%</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Loading Spinner</div>
+          <div style="display: flex; justify-content: center;">
+            <div class="sentinel-spinner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="showcase-section">
+      <h2 class="section-title">Alerts & Notifications</h2>
+      <div style="display: flex; flex-direction: column; gap: var(--sentinel-space-4);">
+        <div class="sentinel-alert sentinel-alert-success">
+          <i class="fas fa-check-circle" style="font-size: 1.5rem;"></i>
+          <div>
+            <strong>Success!</strong>
+            <p>Operation completed successfully.</p>
+          </div>
+        </div>
+        
+        <div class="sentinel-alert sentinel-alert-warning">
+          <i class="fas fa-exclamation-triangle" style="font-size: 1.5rem;"></i>
+          <div>
+            <strong>Warning</strong>
+            <p>GPS signal quality degraded. Monitoring closely.</p>
+          </div>
+        </div>
+        
+        <div class="sentinel-alert sentinel-alert-danger">
+          <i class="fas fa-shield-alt" style="font-size: 1.5rem;"></i>
+          <div>
+            <strong>Critical Alert!</strong>
+            <p>GPS spoofing detected in your area. Take immediate action.</p>
+          </div>
+        </div>
+        
+        <div class="sentinel-alert sentinel-alert-info">
+          <i class="fas fa-info-circle" style="font-size: 1.5rem;"></i>
+          <div>
+            <strong>Information</strong>
+            <p>System update available. Version 2.1.0 is ready to install.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Elements -->
+    <section class="showcase-section">
+      <h2 class="section-title">Form Elements</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <div class="component-label">Input Fields</div>
+          <div style="display: flex; flex-direction: column; gap: var(--sentinel-space-3);">
+            <input type="text" class="sentinel-input" placeholder="Enter location...">
+            <input type="email" class="sentinel-input" placeholder="Email address">
+            <select class="sentinel-select">
+              <option>Select option</option>
+              <option>Option 1</option>
+              <option>Option 2</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="component-demo">
+          <div class="component-label">Toggle Switches</div>
+          <div style="display: flex; flex-direction: column; gap: var(--sentinel-space-4);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span>Auto Detection</span>
+              <div class="sentinel-toggle active" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span>Notifications</span>
+              <div class="sentinel-toggle" onclick="this.classList.toggle('active')"></div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span>Dark Mode</span>
+              <div class="sentinel-toggle active" onclick="this.classList.toggle('active')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="showcase-section">
+      <h2 class="section-title">Color Palette</h2>
+      <div class="color-palette">
+        <div class="color-swatch" style="background: var(--sentinel-primary);">Primary</div>
+        <div class="color-swatch" style="background: var(--sentinel-secondary);">Secondary</div>
+        <div class="color-swatch" style="background: var(--sentinel-success);">Success</div>
+        <div class="color-swatch" style="background: var(--sentinel-warning); color: #000;">Warning</div>
+        <div class="color-swatch" style="background: var(--sentinel-danger);">Danger</div>
+        <div class="color-swatch" style="background: var(--sentinel-info);">Info</div>
+      </div>
+    </section>
+
+    <!-- Loading States -->
+    <section class="showcase-section">
+      <h2 class="section-title">Loading States</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <div class="component-label">Skeleton Screens</div>
+          <div style="display: flex; flex-direction: column; gap: var(--sentinel-space-3);">
+            <div class="sentinel-skeleton sentinel-skeleton-text"></div>
+            <div class="sentinel-skeleton sentinel-skeleton-text" style="width: 80%;"></div>
+            <div class="sentinel-skeleton sentinel-skeleton-text" style="width: 60%;"></div>
+            <div style="display: flex; gap: var(--sentinel-space-3); margin-top: var(--sentinel-space-3);">
+              <div class="sentinel-skeleton sentinel-skeleton-circle"></div>
+              <div style="flex: 1;">
+                <div class="sentinel-skeleton sentinel-skeleton-text"></div>
+                <div class="sentinel-skeleton sentinel-skeleton-text" style="width: 70%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="text-align: center; margin-top: var(--sentinel-space-16); padding-top: var(--sentinel-space-8); border-top: 1px solid var(--sentinel-border-color);">
+      <div style="font-size: var(--sentinel-text-2xl); margin-bottom: var(--sentinel-space-4);">🛡️</div>
+      <h3 style="font-size: var(--sentinel-text-xl); margin-bottom: var(--sentinel-space-2);">Sentinel UI</h3>
+      <p style="color: var(--sentinel-text-secondary); margin-bottom: var(--sentinel-space-4);">
+        Version 1.0.0 | Built for GPSWise Aero
+      </p>
+      <div style="display: flex; justify-content: center; gap: var(--sentinel-space-4);">
+        <button class="sentinel-btn sentinel-btn-ghost sentinel-btn-sm">
+          <i class="fas fa-book"></i> Documentation
+        </button>
+        <button class="sentinel-btn sentinel-btn-ghost sentinel-btn-sm">
+          <i class="fas fa-code"></i> GitHub
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="sentinel-fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Demo: Show toast notification
+    function showToast() {
+      const toast = document.createElement('div');
+      toast.className = 'sentinel-toast sentinel-alert-success';
+      toast.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Success!</strong>
+          <p>Component showcase loaded successfully.</p>
+        </div>
+        <div class="sentinel-toast-progress"></div>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 5000);
+    }
+    
+    // Show welcome toast on load
+    window.addEventListener('load', () => {
+      setTimeout(showToast, 500);
+    });
+  </script>
+</body>
+</html>
+""

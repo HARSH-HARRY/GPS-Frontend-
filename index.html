@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GPSWise Aero - Professional GPS Security Monitoring System">
+  <meta name="author" content="GPSWise Team">
+  <title>GPSWise Aero – Professional Edition</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛰️</text></svg>">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  
+  <!-- Sentinel UI Design System -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="playback-ui.css">
+</head>
+
+<body>
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="nav-placeholder"></div>
+  
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-satellite-dish"></i>
+        <h1>
+          GPSWise Aero
+          <span class="logo-subtitle">Professional Edition</span>
+        </h1>
+      </div>
+      
+      <div class="header-actions">
+        <div class="trust-badge">
+          <span><i class="fas fa-check-circle"></i> 25+ Airlines</span>
+          <span><i class="fas fa-clock"></i> 24/7 Monitoring</span>
+          <span><i class="fas fa-globe"></i> Wide Coverage</span>
+          <span><i class="fas fa-bolt"></i> Real-time</span>
+        </div>
+        
+        <button class="btn btn-outline" onclick="togglePlayback()" title="Historical Playback">
+          <i class="fas fa-history"></i>
+        </button>
+        
+        <button class="btn btn-outline" onclick="toggleAlertPanel()" title="Alert History" style="position: relative;">
+          <i class="fas fa-bell"></i>
+        </button>
+        
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+          <span id="themeText">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <!-- Status Overview -->
+      <section class="status-overview">
+        <article class="card" id="spoofing-status">
+          <h3 class="card-header">
+            <i class="fas fa-user-secret"></i>
+            Spoofing Detection
+          </h3>
+          <div class="status-indicator safe">
+            <span class="status-text">SECURE</span>
+            <div class="confidence-level">
+              <div class="confidence-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <p class="confidence-text" style="color: white;">
+            Confidence: <span>0%</span>
+          </p>
+        </article>
+
+        <article class="card" id="jamming-status">
+          <h3 class="card-header">
+            <i class="fas fa-signal"></i>
+            Jamming Detection
+          </h3>
+          <div class="status-indicator safe">
+            <span class="status-text">SECURE</span>
+            <div class="confidence-level">
+              <div class="confidence-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <p class="confidence-text" style="color: white;">
+            Confidence: <span>0%</span>
+          </p>
+        </article>
+
+        <article class="card" id="signal-quality">
+          <h3 class="card-header">
+            <i class="fas fa-chart-line"></i>
+            Signal Quality
+          </h3>
+          <div class="quality-meter">
+            <div class="meter-fill" style="height: 75%"></div>
+          </div>
+          <p class="quality-text" style="color: white; margin-top: 10px;">Good</p>
+        </article>
+      </section>
+
+      <!-- Control Panel -->
+      <section class="card" style="grid-column: span 2;">
+        <h2 class="card-header">
+          <i class="fas fa-sliders-h"></i>
+          Mission Control
+        </h2>
+        
+        <div class="form-group">
+          <button class="btn btn-primary" onclick="startMonitoring()">
+            <i class="fas fa-play"></i> Start Monitoring
+          </button>
+          <button class="btn btn-secondary" onclick="stopMonitoring()">
+            <i class="fas fa-stop"></i> Stop
+          </button>
+          <button class="btn btn-outline" onclick="resetSimulation()">
+            <i class="fas fa-undo"></i> Reset
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="data-source" style="color: white;">Data Source:</label>
+          <select id="data-source" class="form-control">
+            <option value="realtime">Real-time GPS</option>
+            <option value="simulation" selected>Attack Simulation</option>
+            <option value="file">Log File</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sensitivity" style="color: white;">Detection Sensitivity:</label>
+          <input type="range" id="sensitivity" min="1" max="100" value="50" class="form-control" style="flex: 1;" />
+          <span id="sensitivity-value" style="color: white; min-width: 50px;">50%</span>
+        </div>
+
+        <!-- Attack Simulation Profiles -->
+        <div style="margin-top: 25px; padding-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+          <h3 class="card-header" style="font-size: 1rem;">
+            <i class="fas fa-bug"></i>
+            Attack Simulation Profiles
+          </h3>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+            <span class="profile-badge active" data-profile="civil">
+              <i class="fas fa-plane"></i> Civil Aviation
+            </span>
+            <span class="profile-badge" data-profile="maritime">
+              <i class="fas fa-ship"></i> Maritime
+            </span>
+            <span class="profile-badge" data-profile="defense">
+              <i class="fas fa-shield-alt"></i> Defense
+            </span>
+            <span class="profile-badge" data-profile="drone">
+              <i class="fas fa-helicopter"></i> UAV
+            </span>
+          </div>
+          <div class="form-group">
+            <button class="btn btn-warning" onclick="simulateAttack('spoofing')">
+              <i class="fas fa-user-secret"></i> Simulate Spoofing
+            </button>
+            <button class="btn btn-danger" onclick="simulateAttack('jamming')">
+              <i class="fas fa-signal-slash"></i> Simulate Jamming
+            </button>
+            <button class="btn btn-success" onclick="simulateAttack('normal')">
+              <i class="fas fa-check-circle"></i> Normal Operation
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Dashboard -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header">
+          <i class="fas fa-chart-bar"></i>
+          Statistics Overview
+        </h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="totalAnomalies">0</div>
+            <div class="stat-label">Total Anomalies</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="spoofingCount">0</div>
+            <div class="stat-label">Spoofing Detected</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="jammingCount">0</div>
+            <div class="stat-label">Jamming Detected</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="uptime">0h</div>
+            <div class="stat-label">System Uptime</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="avgSignal">0</div>
+            <div class="stat-label">Avg Signal (dBm)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="satelliteCount">0</div>
+            <div class="stat-label">Satellites</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header">
+          <i class="fas fa-chart-line"></i>
+          Real-time Signal Analysis
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 25px; margin-top: 20px;">
+          <div>
+            <h4 style="color: var(--text-primary); margin-bottom: 15px; font-size: 0.95rem;">
+              <i class="fas fa-signal"></i> Signal Strength Over Time
+            </h4>
+            <div style="height: 250px; position: relative;">
+              <canvas id="signalChart"></canvas>
+            </div>
+          </div>
+          <div>
+            <h4 style="color: var(--text-primary); margin-bottom: 15px; font-size: 0.95rem;">
+              <i class="fas fa-satellite"></i> Satellite SNR (Signal-to-Noise Ratio)
+            </h4>
+            <div style="height: 250px; position: relative;">
+              <canvas id="snrChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map Section -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header">
+          <i class="fas fa-map-marked-alt"></i>
+          GPS Position & Tracking
+        </h3>
+        
+        <!-- Location Search -->
+        <div style="margin-bottom: 15px;">
+          <div style="display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 250px; position: relative;">
+              <div style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 50px; padding: 5px 15px; border: 1px solid rgba(255, 255, 255, 0.2);">
+                <i class="fas fa-search" style="color: var(--secondary-color);"></i>
+                <input 
+                  type="text" 
+                  id="locationSearch" 
+                  placeholder="Search location (city, country, address, landmark...)" 
+                  style="background: transparent; border: none; color: white; padding: 8px 0; width: 100%; outline: none;" 
+                  onkeypress="if(event.key==='Enter') app?.searchLocation()"
+                />
+              </div>
+              <!-- Search Results Dropdown -->
+              <div id="searchResults" class="search-results" style="display: none;"></div>
+            </div>
+            <button class="btn btn-primary" onclick="app?.searchLocation()">
+              <i class="fas fa-search"></i> Search
+            </button>
+            <button class="btn btn-outline" onclick="app?.clearSearch()">
+              <i class="fas fa-times"></i> Clear
+            </button>
+          </div>
+          <div id="searchStatus" style="margin-top: 8px; font-size: 0.9rem; color: var(--text-secondary); min-height: 20px;"></div>
+        </div>
+        
+        <div id="map" style="height: 400px; border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border);"></div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="app?.startGPSTracking()">
+            <i class="fas fa-location-arrow"></i> Start GPS Tracking
+          </button>
+          <button class="btn btn-secondary" onclick="app?.stopGPSTracking()">
+            <i class="fas fa-stop"></i> Stop Tracking
+          </button>
+          <button class="btn btn-outline" onclick="app?.exportStatistics()">
+            <i class="fas fa-download"></i> Export Stats
+          </button>
+        </div>
+      </section>
+
+      <!-- Devices & Geofences -->
+      <section class="card">
+        <h3 class="card-header">
+          <i class="fas fa-broadcast-tower"></i>
+          Monitored Devices
+        </h3>
+        <div class="device-list" id="device-list"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-header">
+          <i class="fas fa-globe-americas"></i>
+          Monitoring Zones
+          <span style="font-size: 0.75rem; font-weight: normal; color: var(--text-secondary); margin-left: 8px;">
+            (GPS Interference Tracking)
+          </span>
+        </h3>
+        <div class="monitoring-zones-list" id="monitoring-zones-list">
+          <div class="empty-state">
+            <i class="fas fa-globe"></i>
+            <p>No monitoring zones set</p>
+            <small style="color: var(--text-secondary); margin-top: 8px; display: block;">
+              Search a location and click "Monitor This Zone" to track GPS interference
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-header">
+          <i class="fas fa-draw-polygon"></i>
+          Geofences
+        </h3>
+        <div class="geofence-list" id="geofence-list">
+          <div class="empty-state">
+            <i class="fas fa-map-marked-alt"></i>
+            <p>No geofences defined</p>
+          </div>
+        </div>
+        <button class="btn btn-success" style="width: 100%; margin-top: 15px;" onclick="app?.addGeofence('Safe Zone', 37.7749, -122.4194, 50)">
+          <i class="fas fa-plus"></i> Add Sample Geofence
+        </button>
+      </section>
+
+      <!-- Anomaly Detection Meters -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header">
+          <i class="fas fa-tachometer-alt"></i>
+          Threat Detection Meters
+        </h3>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+          <div class="meter-box">
+            <div class="meter-title">
+              <i class="fas fa-user-secret"></i>
+              <span>Spoofing Risk Level</span>
+            </div>
+            <div class="meter-bar-container">
+              <div class="meter-bar spoofing" id="spoofingMeter" style="width: 15%;"></div>
+            </div>
+            <div class="meter-label">
+              <span>Low</span>
+              <span id="spoofingMeterValue">15%</span>
+            </div>
+          </div>
+          
+          <div class="meter-box">
+            <div class="meter-title">
+              <i class="fas fa-signal-slash"></i>
+              <span>Jamming Risk Level</span>
+            </div>
+            <div class="meter-bar-container">
+              <div class="meter-bar jamming" id="jammingMeter" style="width: 10%;"></div>
+            </div>
+            <div class="meter-label">
+              <span>Low</span>
+              <span id="jammingMeterValue">10%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Logs -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+          <h2 class="card-header" style="margin-bottom: 0;">
+            <i class="fas fa-clipboard-list"></i>
+            System Logs
+          </h2>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 50px; padding: 5px 15px; border: 1px solid rgba(255, 255, 255, 0.2);">
+              <i class="fas fa-search" style="color: var(--secondary-color);"></i>
+              <input type="text" id="logSearch" placeholder="Search logs..." style="background: transparent; border: none; color: white; padding: 8px 0; width: 200px; outline: none;" oninput="app?.renderLogs()" />
+            </div>
+            <button class="btn btn-outline" onclick="app?.exportLogs()">
+              <i class="fas fa-download"></i> Export Logs
+            </button>
+          </div>
+        </div>
+        <div class="logs-container" id="logs-container">
+          <div class="log-entry">
+            <span class="log-time">[12:00:00]</span>
+            <span class="log-level info">INFO</span>
+            <span>GPSWise Aero initialized · 24/7 monitoring active</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 25px; color: rgba(255,255,255,0.7); background: rgba(0,0,0,0.2); backdrop-filter: blur(10px); border-radius: 16px; margin-top: 30px; border: 1px solid rgba(255,255,255,0.1);">
+      <p>GPSWise Aero Professional v2.0 | Trusted by 20,000+ users worldwide</p>
+      <p style="margin-top: 12px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <i class="fas fa-exclamation-circle"></i>
+        Authorized security testing & educational use only. Unauthorized interference is illegal.
+      </p>
+      <details style="margin-top: 15px; cursor: pointer;">
+        <summary style="font-size: 0.9rem; color: var(--secondary-color); user-select: none;">
+          <i class="fas fa-keyboard"></i> Keyboard Shortcuts
+        </summary>
+        <div style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto;">
+          <div><kbd>Ctrl/Cmd + M</kbd> Start/Stop Monitoring</div>
+          <div><kbd>Ctrl/Cmd + R</kbd> Reset System</div>
+          <div><kbd>Ctrl/Cmd + S</kbd> Simulate Spoofing</div>
+          <div><kbd>Ctrl/Cmd + J</kbd> Simulate Jamming</div>
+          <div><kbd>Ctrl/Cmd + E</kbd> Export Logs</div>
+          <div><kbd>Ctrl/Cmd + T</kbd> Toggle Theme</div>
+          <div><kbd>Ctrl/Cmd + F</kbd> Focus Search</div>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Sentinel UI Helpers -->
+  <script src="sentinel-helpers.js"></script>
+  
+  <!-- New Feature Systems -->
+  <script src="alert-system.js"></script>
+  <script src="playback-system.js"></script>
+  <script src="pwa-installer.js"></script>
+  
+  <!-- Application Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Load navigation
+    fetch('navigation.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+    
+    // Load playback controls
+    fetch('playback-controls.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+      });
+  </script>
+</body>
+</html>

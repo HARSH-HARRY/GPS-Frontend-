@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - GPSWise Aero</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f23">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Sentinel UI Design System -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="playback-ui.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="nav-placeholder"></div>
+  
+  <div class="container">
+    <header class="page-header">
+      <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+      <p>Historical data analysis and threat intelligence</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Time Range Selector -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-calendar-alt"></i> Time Range</h3>
+        <div class="form-group">
+          <button class="btn btn-outline" onclick="analytics.setTimeRange('1h')">Last Hour</button>
+          <button class="btn btn-outline" onclick="analytics.setTimeRange('24h')">Last 24 Hours</button>
+          <button class="btn btn-outline active" onclick="analytics.setTimeRange('7d')">Last 7 Days</button>
+          <button class="btn btn-outline" onclick="analytics.setTimeRange('30d')">Last 30 Days</button>
+          <button class="btn btn-outline" onclick="analytics.setTimeRange('all')">All Time</button>
+        </div>
+      </section>
+
+      <!-- Key Metrics -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-tachometer-alt"></i> Key Metrics</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="totalDetections">0</div>
+            <div class="stat-label">Total Detections</div>
+            <div class="stat-change positive">+12% vs last period</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="avgConfidence">0%</div>
+            <div class="stat-label">Avg Confidence</div>
+            <div class="stat-change positive">+5% vs last period</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="falsePositives">0</div>
+            <div class="stat-label">False Positives</div>
+            <div class="stat-change negative">-8% vs last period</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="mtbf">0h</div>
+            <div class="stat-label">MTBF</div>
+            <div class="stat-change positive">+15% vs last period</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="detectionRate">0%</div>
+            <div class="stat-label">Detection Rate</div>
+            <div class="stat-change positive">+3% vs last period</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="responseTime">0ms</div>
+            <div class="stat-label">Avg Response Time</div>
+            <div class="stat-change positive">-20ms vs last period</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Timeline -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-history"></i> Threat Timeline</h3>
+        <div style="height: 300px; position: relative;">
+          <canvas id="timelineChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Threat Distribution -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-chart-pie"></i> Threat Distribution</h3>
+        <div style="height: 300px; position: relative;">
+          <canvas id="distributionChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Geographic Heatmap -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-map"></i> Geographic Distribution</h3>
+        <div style="height: 300px; position: relative;">
+          <canvas id="geoChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Confidence Levels -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-chart-bar"></i> Confidence Level Distribution</h3>
+        <div style="height: 250px; position: relative;">
+          <canvas id="confidenceChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Top Threat Zones -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-exclamation-triangle"></i> Top Threat Zones</h3>
+        <div id="topZones" class="threat-zones-list"></div>
+      </section>
+
+      <!-- Recent Incidents -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-bell"></i> Recent Incidents</h3>
+        <div id="recentIncidents" class="incidents-list"></div>
+      </section>
+
+      <!-- Performance Metrics -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-gauge-high"></i> System Performance</h3>
+        <div class="performance-grid">
+          <div class="performance-item">
+            <div class="performance-label">Detection Accuracy</div>
+            <div class="performance-bar">
+              <div class="performance-fill" style="width: 94%; background: var(--success-color);"></div>
+            </div>
+            <div class="performance-value">94%</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">System Uptime</div>
+            <div class="performance-bar">
+              <div class="performance-fill" style="width: 99.8%; background: var(--success-color);"></div>
+            </div>
+            <div class="performance-value">99.8%</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">Response Time</div>
+            <div class="performance-bar">
+              <div class="performance-fill" style="width: 87%; background: var(--warning-color);"></div>
+            </div>
+            <div class="performance-value">87ms avg</div>
+          </div>
+          <div class="performance-item">
+            <div class="performance-label">Data Quality</div>
+            <div class="performance-bar">
+              <div class="performance-fill" style="width: 96%; background: var(--success-color);"></div>
+            </div>
+            <div class="performance-value">96%</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="alert-system.js"></script>
+  <script src="playback-system.js"></script>
+  <script src="pwa-installer.js"></script>
+  <script src="analytics.js"></script>
+  <script>
+    // Load navigation
+    fetch('navigation.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+    
+    // Load playback controls
+    fetch('playback-controls.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+      });
+  </script>
+</body>
+</html>

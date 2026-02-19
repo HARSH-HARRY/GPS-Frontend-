@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenarios - GPSWise Aero</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f23">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Sentinel UI Design System -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="playback-ui.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="nav-placeholder"></div>
+  
+  <div class="container">
+    <header class="page-header">
+      <h1><i class="fas fa-flask"></i> Training Scenarios</h1>
+      <p>Practice GPS threat detection with realistic attack simulations</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Scenario Categories -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-layer-group"></i> Scenario Categories</h3>
+        <div class="scenario-categories">
+          <div class="scenario-category" onclick="scenarios.filterCategory('aviation')">
+            <div class="category-icon-large" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+              <i class="fas fa-plane"></i>
+            </div>
+            <h4>Civil Aviation</h4>
+            <p>12 scenarios</p>
+          </div>
+          <div class="scenario-category" onclick="scenarios.filterCategory('maritime')">
+            <div class="category-icon-large" style="background: linear-gradient(135deg, #48dbfb, #0abde3);">
+              <i class="fas fa-ship"></i>
+            </div>
+            <h4>Maritime</h4>
+            <p>8 scenarios</p>
+          </div>
+          <div class="scenario-category" onclick="scenarios.filterCategory('defense')">
+            <div class="category-icon-large" style="background: linear-gradient(135deg, #ff6b6b, #ee5a6f);">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Defense</h4>
+            <p>15 scenarios</p>
+          </div>
+          <div class="scenario-category" onclick="scenarios.filterCategory('uav')">
+            <div class="category-icon-large" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">
+              <i class="fas fa-helicopter"></i>
+            </div>
+            <h4>UAV/Drone</h4>
+            <p>10 scenarios</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Scenario -->
+      <section class="card" style="grid-column: 1 / -1;" id="activeScenario" style="display: none;">
+        <h3 class="card-header"><i class="fas fa-play-circle"></i> Active Scenario</h3>
+        <div class="active-scenario-display">
+          <div class="scenario-info">
+            <h2 id="scenarioTitle">Persian Gulf Transit</h2>
+            <div class="scenario-meta">
+              <span class="difficulty-badge expert">Expert</span>
+              <span class="scenario-type">Civil Aviation</span>
+              <span class="scenario-duration"><i class="fas fa-clock"></i> 15 min</span>
+            </div>
+            <p id="scenarioDescription">Navigate through high-risk GPS interference zone in the Persian Gulf. Detect and respond to multiple spoofing attempts.</p>
+          </div>
+          <div class="scenario-progress">
+            <div class="progress-stats">
+              <div class="stat-item">
+                <div class="stat-value" id="scenarioScore">0</div>
+                <div class="stat-label">Score</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="scenarioDetections">0/5</div>
+                <div class="stat-label">Detections</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="scenarioTime">00:00</div>
+                <div class="stat-label">Time</div>
+              </div>
+            </div>
+            <div class="scenario-actions">
+              <button class="btn btn-danger" onclick="scenarios.stopScenario()">
+                <i class="fas fa-stop"></i> Stop Scenario
+              </button>
+              <button class="btn btn-outline" onclick="scenarios.pauseScenario()">
+                <i class="fas fa-pause"></i> Pause
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scenario Library -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 class="card-header" style="margin: 0;"><i class="fas fa-book"></i> Scenario Library</h3>
+          <div class="form-group" style="margin: 0;">
+            <select class="form-control" onchange="scenarios.filterDifficulty(this.value)">
+              <option value="all">All Difficulties</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+        </div>
+        <div class="scenarios-grid" id="scenariosGrid"></div>
+      </section>
+
+      <!-- Leaderboard -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-trophy"></i> Leaderboard</h3>
+        <div class="leaderboard-list">
+          <div class="leaderboard-item rank-1">
+            <div class="rank-badge">1</div>
+            <div class="player-info">
+              <div class="player-name">Operator Alpha</div>
+              <div class="player-score">9,850 pts</div>
+            </div>
+            <i class="fas fa-crown" style="color: #feca57;"></i>
+          </div>
+          <div class="leaderboard-item rank-2">
+            <div class="rank-badge">2</div>
+            <div class="player-info">
+              <div class="player-name">Pilot Bravo</div>
+              <div class="player-score">8,720 pts</div>
+            </div>
+          </div>
+          <div class="leaderboard-item rank-3">
+            <div class="rank-badge">3</div>
+            <div class="player-info">
+              <div class="player-name">Navigator Charlie</div>
+              <div class="player-score">7,650 pts</div>
+            </div>
+          </div>
+          <div class="leaderboard-item">
+            <div class="rank-badge">4</div>
+            <div class="player-info">
+              <div class="player-name">Captain Delta</div>
+              <div class="player-score">6,890 pts</div>
+            </div>
+          </div>
+          <div class="leaderboard-item current-user">
+            <div class="rank-badge">12</div>
+            <div class="player-info">
+              <div class="player-name">You</div>
+              <div class="player-score">4,320 pts</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-medal"></i> Achievements</h3>
+        <div class="achievements-grid">
+          <div class="achievement-item unlocked">
+            <i class="fas fa-star"></i>
+            <div class="achievement-name">First Detection</div>
+            <div class="achievement-desc">Detect your first threat</div>
+          </div>
+          <div class="achievement-item unlocked">
+            <i class="fas fa-fire"></i>
+            <div class="achievement-name">Hot Streak</div>
+            <div class="achievement-desc">5 detections in a row</div>
+          </div>
+          <div class="achievement-item unlocked">
+            <i class="fas fa-globe"></i>
+            <div class="achievement-name">World Traveler</div>
+            <div class="achievement-desc">Complete scenarios in 5 countries</div>
+          </div>
+          <div class="achievement-item locked">
+            <i class="fas fa-lock"></i>
+            <div class="achievement-name">Perfect Score</div>
+            <div class="achievement-desc">100% accuracy in expert scenario</div>
+          </div>
+          <div class="achievement-item locked">
+            <i class="fas fa-crown"></i>
+            <div class="achievement-name">Master Operator</div>
+            <div class="achievement-desc">Complete all scenarios</div>
+          </div>
+          <div class="achievement-item locked">
+            <i class="fas fa-bolt"></i>
+            <div class="achievement-name">Speed Demon</div>
+            <div class="achievement-desc">Complete scenario in under 5 min</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Scenario Builder -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-tools"></i> Custom Scenario Builder</h3>
+        <div class="scenario-builder">
+          <div class="builder-section">
+            <label>Scenario Name</label>
+            <input type="text" class="form-control" placeholder="My Custom Scenario" id="customName">
+          </div>
+          <div class="builder-section">
+            <label>Location</label>
+            <select class="form-control" id="customLocation">
+              <option>Persian Gulf</option>
+              <option>Black Sea</option>
+              <option>South China Sea</option>
+              <option>Mediterranean</option>
+              <option>Custom Coordinates</option>
+            </select>
+          </div>
+          <div class="builder-section">
+            <label>Threat Types</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" checked> Spoofing</label>
+              <label><input type="checkbox" checked> Jamming</label>
+              <label><input type="checkbox"> Meaconing</label>
+              <label><input type="checkbox"> Replay Attack</label>
+            </div>
+          </div>
+          <div class="builder-section">
+            <label>Difficulty</label>
+            <div class="difficulty-selector">
+              <button class="btn btn-outline">Beginner</button>
+              <button class="btn btn-outline">Intermediate</button>
+              <button class="btn btn-outline active">Advanced</button>
+              <button class="btn btn-outline">Expert</button>
+            </div>
+          </div>
+          <div class="builder-section">
+            <label>Duration (minutes)</label>
+            <input type="range" class="form-control" min="5" max="60" value="15" id="customDuration">
+            <span id="durationValue">15 min</span>
+          </div>
+          <div class="builder-actions">
+            <button class="btn btn-primary" onclick="scenarios.createCustomScenario()">
+              <i class="fas fa-plus"></i> Create Scenario
+            </button>
+            <button class="btn btn-outline" onclick="scenarios.resetBuilder()">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sentinel-helpers.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="alert-system.js"></script>
+  <script src="playback-system.js"></script>
+  <script src="pwa-installer.js"></script>
+  <script src="scenarios.js"></script>
+  <script>
+    fetch('navigation.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+    
+    // Load playback controls
+    fetch('playback-controls.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+      });
+  </script>
+</body>
+</html>

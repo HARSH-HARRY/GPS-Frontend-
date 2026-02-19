@@ -1,0 +1,142 @@
+<!-- Navigation Component - Include in all pages -->
+<nav class="main-nav">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <i class="fas fa-satellite-dish"></i>
+      <span>GPSWise Aero</span>
+    </div>
+    
+    <button class="nav-toggle" onclick="toggleMobileNav()">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="analytics.html" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+      <li><a href="threats.html" class="nav-link"><i class="fas fa-shield-alt"></i> Threat Intel</a></li>
+      <li><a href="scenarios.html" class="nav-link"><i class="fas fa-flask"></i> Scenarios</a></li>
+      <li><a href="reports.html" class="nav-link"><i class="fas fa-file-alt"></i> Reports</a></li>
+      <li><a href="settings.html" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.main-nav {
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--light-color);
+  padding: 15px 0;
+}
+
+.nav-brand i {
+  color: var(--secondary-color);
+  font-size: 1.8rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--light-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  background: rgba(108, 92, 231, 0.2);
+  color: var(--light-color);
+}
+
+.nav-link.active {
+  background: var(--secondary-color);
+  color: var(--light-color);
+}
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+  
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: rgba(26, 26, 46, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    gap: 10px;
+    display: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .nav-menu.active {
+    display: flex;
+  }
+  
+  .nav-link {
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+function toggleMobileNav() {
+  const menu = document.getElementById('navMenu');
+  menu.classList.toggle('active');
+}
+
+// Set active nav link based on current page
+document.addEventListener('DOMContentLoaded', () => {
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === currentPage) {
+      link.classList.add('active');
+    }
+  });
+});
+</script>

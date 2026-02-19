@@ -1,0 +1,264 @@
+<!-- Historical Playback Controls -->
+<div class="playback-container" id="playbackContainer">
+  <div class="playback-header">
+    <div class="playback-title">
+      <i class="fas fa-history"></i>
+      <span>Historical Playback</span>
+    </div>
+    <button class="playback-close" onclick="togglePlayback()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="playback-timeline">
+    <input 
+      type="range" 
+      class="timeline-scrubber" 
+      id="timelineScrubber"
+      min="0" 
+      max="100" 
+      value="0"
+      style="--progress: 0%"
+    >
+    <div class="timeline-time">
+      <span id="currentTime">0:00</span>
+      <span id="totalDuration">0:00</span>
+    </div>
+  </div>
+
+  <div class="playback-controls">
+    <button class="playback-btn" onclick="playbackSystem.skipBackward(60)" title="Skip back 1 minute">
+      <i class="fas fa-backward"></i>
+    </button>
+    
+    <button class="playback-btn" onclick="playbackSystem.skipBackward(10)" title="Skip back 10 seconds">
+      <i class="fas fa-step-backward"></i>
+    </button>
+    
+    <button class="playback-btn primary" id="playPauseBtn" onclick="togglePlayPause()" title="Play/Pause">
+      <i class="fas fa-play"></i>
+    </button>
+    
+    <button class="playback-btn" onclick="playbackSystem.skipForward(10)" title="Skip forward 10 seconds">
+      <i class="fas fa-step-forward"></i>
+    </button>
+    
+    <button class="playback-btn" onclick="playbackSystem.skipForward(60)" title="Skip forward 1 minute">
+      <i class="fas fa-forward"></i>
+    </button>
+    
+    <select class="speed-control" id="speedControl" onchange="changeSpeed(this.value)">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="2">2x</option>
+      <option value="5">5x</option>
+      <option value="10">10x</option>
+    </select>
+  </div>
+
+  <div class="playback-info">
+    <div class="playback-status">
+      <div class="playback-status-dot" id="playbackStatusDot"></div>
+      <span id="playbackStatusText">Ready</span>
+    </div>
+    <div>
+      <button class="sentinel-btn sentinel-btn-sm sentinel-btn-ghost" onclick="exportPlaybackData()">
+        <i class="fas fa-download"></i> Export
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Alert History Panel -->
+<div class="alert-panel" id="alertPanel">
+  <div class="alert-panel-header">
+    <div class="alert-panel-title">
+      <i class="fas fa-bell"></i> Alert History
+    </div>
+    <button class="playback-close" onclick="toggleAlertPanel()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="alert-panel-body" id="alertPanelBody">
+    <div class="empty-state">
+      <i class="fas fa-bell-slash"></i>
+      <p>No alerts yet</p>
+    </div>
+  </div>
+</div>
+
+<!-- Offline Indicator -->
+<div class="offline-indicator" id="offlineIndicator">
+  <i class="fas fa-wifi-slash"></i>
+  <span>Working Offline</span>
+</div>
+
+<script>
+// Playback Controls
+function togglePlayback() {
+  const container = document.getElementById('playbackContainer');
+  container.classList.toggle('active');
+}
+
+function togglePlayPause() {
+  const state = playbackSystem.getState();
+  
+  if (state.isPlaying) {
+    playbackSystem.pause();
+  } else {
+    playbackSystem.play();
+  }
+}
+
+function changeSpeed(speed) {
+  playbackSystem.setSpeed(parseFloat(speed));
+}
+
+function exportPlaybackData() {
+  const data = playbackSystem.exportData('json');
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `playback-data-${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  SentinelUI.showToast('Playback data exported', 'success');
+}
+
+// Alert Panel
+function toggleAlertPanel() {
+  const panel = document.getElementById('alertPanel');
+  panel.classList.toggle('active');
+  
+  if (panel.classList.contains('active')) {
+    updateAlertPanel();
+  }
+}
+
+function updateAlertPanel() {
+  const body = document.getElementById('alertPanelBody');
+  const alerts = alertSystem.getAlertHistory({ acknowledged: false });
+  
+  if (alerts.length === 0) {
+    body.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-bell-slash"></i>
+        <p>No unacknowledged alerts</p>
+      </div>
+    `;
+    return;
+  }
+  
+  body.innerHTML = alerts.map(alert => `
+    <div class="alert-item ${alert.severity}">
+      <div class="alert-item-header">
+        <div class="alert-item-title">${alert.rule}</div>
+        <div class="alert-item-time">${formatTimeAgo(alert.timestamp)}</div>
+      </div>
+      <div class="alert-item-message">
+        ${alertSystem.formatAlertMessage(alert)}
+      </div>
+      <div class="alert-item-actions">
+        <button class="sentinel-btn sentinel-btn-sm sentinel-btn-ghost" 
+                onclick="acknowledgeAlert(${alert.id})">
+          <i class="fas fa-check"></i> Acknowledge
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function acknowledgeAlert(alertId) {
+  alertSystem.acknowledgeAlert(alertId);
+  updateAlertPanel();
+  SentinelUI.showToast('Alert acknowledged', 'success');
+}
+
+function formatTimeAgo(timestamp) {
+  const seconds = Math.floor((Date.now() - timestamp) / 1000);
+  
+  if (seconds < 60) return `${seconds}s ago`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+  if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+  return `${Math.floor(seconds / 86400)}d ago`;
+}
+
+// Playback System Event Listeners
+window.addEventListener('playback-play', () => {
+  document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-pause"></i>';
+  document.getElementById('playbackStatusDot').classList.remove('paused');
+  document.getElementById('playbackStatusText').textContent = 'Playing';
+});
+
+window.addEventListener('playback-pause', () => {
+  document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.getElementById('playbackStatusDot').classList.add('paused');
+  document.getElementById('playbackStatusText').textContent = 'Paused';
+});
+
+window.addEventListener('playback-stop', () => {
+  document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+  document.getElementById('playbackStatusDot').classList.add('paused');
+  document.getElementById('playbackStatusText').textContent = 'Stopped';
+  document.getElementById('timelineScrubber').value = 0;
+  document.getElementById('currentTime').textContent = '0:00';
+});
+
+window.addEventListener('playback-update', (event) => {
+  const { currentTime, duration, percent } = event.detail.state;
+  
+  const scrubber = document.getElementById('timelineScrubber');
+  scrubber.value = percent;
+  scrubber.style.setProperty('--progress', `${percent}%`);
+  
+  document.getElementById('currentTime').textContent = playbackSystem.formatTime(currentTime);
+  document.getElementById('totalDuration').textContent = playbackSystem.formatTime(duration);
+});
+
+// Timeline scrubber
+document.getElementById('timelineScrubber')?.addEventListener('input', (e) => {
+  playbackSystem.seekToPercent(parseFloat(e.target.value));
+});
+
+// Alert System Event Listener
+window.addEventListener('gpswise-alert', (event) => {
+  const alert = event.detail;
+  
+  // Update alert panel badge
+  const unacknowledged = alertSystem.getAlertHistory({ acknowledged: false }).length;
+  updateAlertBadge(unacknowledged);
+});
+
+function updateAlertBadge(count) {
+  // Update badge in navigation or header
+  let badge = document.getElementById('alert-badge');
+  if (!badge && count > 0) {
+    badge = document.createElement('span');
+    badge.id = 'alert-badge';
+    badge.className = 'sentinel-badge sentinel-badge-danger';
+    badge.style.cssText = 'position: absolute; top: -8px; right: -8px;';
+    
+    const alertBtn = document.querySelector('[onclick="toggleAlertPanel()"]');
+    if (alertBtn) {
+      alertBtn.style.position = 'relative';
+      alertBtn.appendChild(badge);
+    }
+  }
+  
+  if (badge) {
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
+  }
+}
+
+// Offline/Online Handlers
+window.addEventListener('offline', () => {
+  document.getElementById('offlineIndicator').classList.add('active');
+});
+
+window.addEventListener('online', () => {
+  document.getElementById('offlineIndicator').classList.remove('active');
+});
+</script>

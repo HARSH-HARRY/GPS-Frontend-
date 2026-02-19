@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Showcase 2024 - GPSWise Aero</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f0f23;
+      color: white;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #6c5ce7, #48dbfb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 60px;
+      font-size: 18px;
+    }
+
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Neumorphism */
+    .neuro-card {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 
+        8px 8px 16px rgba(0, 0, 0, 0.4),
+        -8px -8px 16px rgba(255, 255, 255, 0.05);
+    }
+
+    .neuro-button {
+      background: #1a1a2e;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 15px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 
+        5px 5px 10px rgba(0, 0, 0, 0.3),
+        -5px -5px 10px rgba(255, 255, 255, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .neuro-button:active {
+      box-shadow: 
+        inset 5px 5px 10px rgba(0, 0, 0, 0.3),
+        inset -5px -5px 10px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Gradient Buttons */
+    .btn-gradient {
+      background: linear-gradient(135deg, #6c5ce7, #48dbfb);
+      border: none;
+      border-radius: 12px;
+      padding: 15px 35px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-gradient:hover::before {
+      left: 100%;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4);
+    }
+
+    /* Glow Effects */
+    .glow-card {
+      background: rgba(108, 92, 231, 0.1);
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 
+        0 0 20px rgba(108, 92, 231, 0.3),
+        0 0 40px rgba(108, 92, 231, 0.1);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(108, 92, 231, 0.6); }
+    }
+
+    /* Animated Gradient Background */
+    .gradient-bg {
+      background: linear-gradient(45deg, #6c5ce7, #48dbfb, #feca57, #ff6b6b);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      border-radius: 20px;
+      padding: 30px;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* 3D Card */
+    .card-3d {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-3d:hover {
+      transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Progress Ring */
+    .progress-ring-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .progress-ring {
+      width: 120px;
+      height: 120px;
+      position: relative;
+    }
+
+    .progress-ring-circle {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .progress-ring-circle-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 10;
+    }
+
+    .progress-ring-circle-progress {
+      fill: none;
+      stroke: url(#gradient);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 283;
+      stroke-dashoffset: 71;
+      transition: stroke-dashoffset 1s ease;
+    }
+
+    /* Stat Card */
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 48px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #6c5ce7, #48dbfb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      background: rgba(72, 219, 251, 0.2);
+      color: #48dbfb;
+    }
+
+    /* Floating Label Input */
+    .input-floating {
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .input-floating input {
+      width: 100%;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    .input-floating label {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      color: rgba(255, 255, 255, 0.5);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .input-floating input:focus,
+    .input-floating input:not(:placeholder-shown) {
+      border-color: #6c5ce7;
+    }
+
+    .input-floating input:focus + label,
+    .input-floating input:not(:placeholder-shown) + label {
+      top: -10px;
+      left: 10px;
+      font-size: 12px;
+      background: #0f0f23;
+      padding: 0 5px;
+      color: #6c5ce7;
+    }
+
+    /* Spinner */
+    .spinner-gradient {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top: 4px solid #6c5ce7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Pulse Loader */
+    .pulse-loader {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pulse-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c5ce7, #48dbfb);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .pulse-dot:nth-child(2) { animation-delay: 0.2s; }
+    .pulse-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: 0.5; }
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 8px;
+      height: 20px;
+      margin: 10px 0;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .button-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .demo-label {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 UI Showcase 2024</h1>
+    <p class="subtitle">Modern UI Components for GPSWise Aero</p>
+
+    <!-- Glassmorphism Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-glass-whiskey"></i>
+        Glassmorphism Cards
+      </h2>
+      <div class="grid">
+        <div class="glass-card">
+          <h3>Status Monitor</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">
+            Frosted glass effect with blur and transparency. Hover to see the effect!
+          </p>
+        </div>
+        <div class="glass-card">
+          <h3>Threat Detection</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">
+            Modern, elegant design with depth perception.
+          </p>
+        </div>
+        <div class="glass-card">
+          <h3>GPS Tracking</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">
+            Perfect for overlays and floating panels.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neumorphism Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-cube"></i>
+        Neumorphism (Soft UI)
+      </h2>
+      <div class="grid">
+        <div class="neuro-card">
+          <h3>Soft Shadows</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin: 15px 0;">
+            Embossed effect with soft shadows
+          </p>
+          <button class="neuro-button">Click Me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-hand-pointer"></i>
+        Modern Buttons
+      </h2>
+      <div class="button-group">
+        <button class="btn-gradient">
+          <i class="fas fa-rocket"></i> Gradient Button
+        </button>
+        <button class="neuro-button">
+          <i class="fas fa-cube"></i> Neuro Button
+        </button>
+      </div>
+    </div>
+
+    <!-- Glow Effects Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-lightbulb"></i>
+        Glow Effects
+      </h2>
+      <div class="grid">
+        <div class="glow-card">
+          <h3>Pulsing Glow</h3>
+          <p style="color: rgba(255, 255, 255, 0.8); margin-top: 10px;">
+            Animated glow effect perfect for alerts and active states
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Gradient Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-palette"></i>
+        Animated Gradients
+      </h2>
+      <div class="grid">
+        <div class="gradient-bg">
+          <h3>Moving Gradient</h3>
+          <p style="margin-top: 10px;">
+            Dynamic background that shifts colors continuously
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Cards Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-box"></i>
+        3D Hover Effects
+      </h2>
+      <div class="grid">
+        <div class="card-3d">
+          <h3>Hover Me!</h3>
+          <p style="color: rgba(255, 255, 255, 0.7); margin-top: 10px;">
+            Card tilts and lifts on hover for interactive feel
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-chart-line"></i>
+        Stat Cards
+      </h2>
+      <div class="grid">
+        <div class="stat-card">
+          <div class="stat-value">1,234</div>
+          <div class="stat-label">Total Detections</div>
+          <div class="stat-change">
+            <i class="fas fa-arrow-up"></i> +12%
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">98%</div>
+          <div class="stat-label">Accuracy Rate</div>
+          <div class="stat-change">
+            <i class="fas fa-arrow-up"></i> +5%
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#6c5ce7;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#48dbfb;stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <circle class="progress-ring-circle-bg" cx="50" cy="50" r="45"/>
+              <circle class="progress-ring-circle-progress" cx="50" cy="50" r="45"/>
+            </svg>
+          </div>
+          <div class="stat-label">System Health</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Fields Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-keyboard"></i>
+        Input Fields
+      </h2>
+      <div class="grid">
+        <div>
+          <div class="input-floating">
+            <input type="text" placeholder=" " />
+            <label>Floating Label Input</label>
+          </div>
+          <div class="input-floating">
+            <input type="email" placeholder=" " />
+            <label>Email Address</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading States Section -->
+    <div class="section">
+      <h2 class="section-title">
+        <i class="fas fa-spinner"></i>
+        Loading States
+      </h2>
+      <div class="grid">
+        <div class="glass-card">
+          <p class="demo-label">Gradient Spinner</p>
+          <div class="spinner-gradient"></div>
+        </div>
+        <div class="glass-card">
+          <p class="demo-label">Pulse Loader</p>
+          <div class="pulse-loader">
+            <div class="pulse-dot"></div>
+            <div class="pulse-dot"></div>
+            <div class="pulse-dot"></div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <p class="demo-label">Skeleton Loader</p>
+          <div class="skeleton" style="width: 80%;"></div>
+          <div class="skeleton" style="width: 60%;"></div>
+          <div class="skeleton" style="width: 90%;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

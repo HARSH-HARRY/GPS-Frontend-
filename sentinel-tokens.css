@@ -1,0 +1,272 @@
+/**
+ * Sentinel UI - Design Tokens
+ * Version: 1.0.0
+ * A modern design system for mission-critical GPS security monitoring
+ */
+
+:root {
+  /* ============================================
+     PRIMARY COLORS
+     ============================================ */
+  --sentinel-primary: #6c5ce7;
+  --sentinel-secondary: #48dbfb;
+  --sentinel-accent: #ff6b6b;
+
+  /* ============================================
+     SEMANTIC COLORS
+     ============================================ */
+  --sentinel-success: #26de81;
+  --sentinel-warning: #feca57;
+  --sentinel-danger: #ff6b6b;
+  --sentinel-info: #48dbfb;
+
+  /* ============================================
+     NEUTRAL COLORS
+     ============================================ */
+  --sentinel-dark: #0a0e27;
+  --sentinel-darker: #050814;
+  --sentinel-light: #f8f9fa;
+  --sentinel-gray: #8395a7;
+  --sentinel-gray-light: #c8d6e5;
+  --sentinel-gray-dark: #576574;
+
+  /* ============================================
+     BACKGROUND LAYERS (Dark Mode)
+     ============================================ */
+  --sentinel-bg-primary: #0a0e27;
+  --sentinel-bg-secondary: #1a1a2e;
+  --sentinel-bg-tertiary: #16213e;
+  --sentinel-bg-elevated: rgba(255, 255, 255, 0.05);
+  --sentinel-bg-glass: rgba(255, 255, 255, 0.03);
+
+  /* ============================================
+     TEXT COLORS
+     ============================================ */
+  --sentinel-text-primary: #ffffff;
+  --sentinel-text-secondary: rgba(255, 255, 255, 0.7);
+  --sentinel-text-tertiary: rgba(255, 255, 255, 0.5);
+  --sentinel-text-disabled: rgba(255, 255, 255, 0.3);
+  --sentinel-text-inverse: #0a0e27;
+
+  /* ============================================
+     GRADIENTS
+     ============================================ */
+  --sentinel-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --sentinel-gradient-cyber: linear-gradient(135deg, #6c5ce7 0%, #48dbfb 100%);
+  --sentinel-gradient-alert: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  --sentinel-gradient-success: linear-gradient(135deg, #26de81 0%, #20bf6b 100%);
+  --sentinel-gradient-dark: linear-gradient(135deg, #0a0e27 0%, #1a1a2e 100%);
+  --sentinel-gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+
+  /* ============================================
+     TYPOGRAPHY
+     ============================================ */
+  --sentinel-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sentinel-font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --sentinel-font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* Font Sizes */
+  --sentinel-text-xs: 0.75rem;      /* 12px */
+  --sentinel-text-sm: 0.875rem;     /* 14px */
+  --sentinel-text-base: 1rem;       /* 16px */
+  --sentinel-text-lg: 1.125rem;     /* 18px */
+  --sentinel-text-xl: 1.25rem;      /* 20px */
+  --sentinel-text-2xl: 1.5rem;      /* 24px */
+  --sentinel-text-3xl: 2rem;        /* 32px */
+  --sentinel-text-4xl: 2.5rem;      /* 40px */
+
+  /* Font Weights */
+  --sentinel-weight-light: 300;
+  --sentinel-weight-normal: 400;
+  --sentinel-weight-medium: 500;
+  --sentinel-weight-semibold: 600;
+  --sentinel-weight-bold: 700;
+  --sentinel-weight-black: 900;
+
+  /* Line Heights */
+  --sentinel-leading-tight: 1.25;
+  --sentinel-leading-normal: 1.5;
+  --sentinel-leading-relaxed: 1.75;
+
+  /* ============================================
+     SPACING SYSTEM (Base: 4px)
+     ============================================ */
+  --sentinel-space-0: 0;
+  --sentinel-space-1: 0.25rem;   /* 4px */
+  --sentinel-space-2: 0.5rem;    /* 8px */
+  --sentinel-space-3: 0.75rem;   /* 12px */
+  --sentinel-space-4: 1rem;      /* 16px */
+  --sentinel-space-5: 1.25rem;   /* 20px */
+  --sentinel-space-6: 1.5rem;    /* 24px */
+  --sentinel-space-8: 2rem;      /* 32px */
+  --sentinel-space-10: 2.5rem;   /* 40px */
+  --sentinel-space-12: 3rem;     /* 48px */
+  --sentinel-space-16: 4rem;     /* 64px */
+  --sentinel-space-20: 5rem;     /* 80px */
+  --sentinel-space-24: 6rem;     /* 96px */
+
+  /* ============================================
+     BORDER RADIUS
+     ============================================ */
+  --sentinel-radius-none: 0;
+  --sentinel-radius-sm: 6px;
+  --sentinel-radius-md: 12px;
+  --sentinel-radius-lg: 16px;
+  --sentinel-radius-xl: 24px;
+  --sentinel-radius-2xl: 32px;
+  --sentinel-radius-full: 9999px;
+
+  /* ============================================
+     SHADOWS
+     ============================================ */
+  --sentinel-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --sentinel-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --sentinel-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --sentinel-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.25);
+  --sentinel-shadow-2xl: 0 24px 64px rgba(0, 0, 0, 0.3);
+  --sentinel-shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  /* Glow Shadows */
+  --sentinel-shadow-glow: 0 0 20px rgba(108, 92, 231, 0.4);
+  --sentinel-shadow-glow-lg: 0 0 40px rgba(108, 92, 231, 0.6);
+  --sentinel-shadow-alert: 0 0 30px rgba(255, 107, 107, 0.5);
+  --sentinel-shadow-success: 0 0 30px rgba(38, 222, 129, 0.5);
+
+  /* ============================================
+     TRANSITIONS
+     ============================================ */
+  --sentinel-transition-fast: 150ms ease-in-out;
+  --sentinel-transition-base: 250ms ease-in-out;
+  --sentinel-transition-slow: 400ms ease-in-out;
+  --sentinel-transition-slower: 600ms ease-in-out;
+  --sentinel-transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --sentinel-transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ============================================
+     Z-INDEX SCALE
+     ============================================ */
+  --sentinel-z-base: 0;
+  --sentinel-z-dropdown: 1000;
+  --sentinel-z-sticky: 1020;
+  --sentinel-z-fixed: 1030;
+  --sentinel-z-modal-backdrop: 1040;
+  --sentinel-z-modal: 1050;
+  --sentinel-z-popover: 1060;
+  --sentinel-z-tooltip: 1070;
+  --sentinel-z-notification: 1080;
+  --sentinel-z-max: 9999;
+
+  /* ============================================
+     BREAKPOINTS
+     ============================================ */
+  --sentinel-breakpoint-xs: 320px;
+  --sentinel-breakpoint-sm: 640px;
+  --sentinel-breakpoint-md: 768px;
+  --sentinel-breakpoint-lg: 1024px;
+  --sentinel-breakpoint-xl: 1280px;
+  --sentinel-breakpoint-2xl: 1536px;
+
+  /* ============================================
+     BORDERS
+     ============================================ */
+  --sentinel-border-width: 1px;
+  --sentinel-border-width-thick: 2px;
+  --sentinel-border-color: rgba(255, 255, 255, 0.1);
+  --sentinel-border-color-hover: rgba(108, 92, 231, 0.3);
+  --sentinel-border-color-focus: rgba(108, 92, 231, 0.5);
+
+  /* ============================================
+     OPACITY SCALE
+     ============================================ */
+  --sentinel-opacity-0: 0;
+  --sentinel-opacity-10: 0.1;
+  --sentinel-opacity-20: 0.2;
+  --sentinel-opacity-30: 0.3;
+  --sentinel-opacity-40: 0.4;
+  --sentinel-opacity-50: 0.5;
+  --sentinel-opacity-60: 0.6;
+  --sentinel-opacity-70: 0.7;
+  --sentinel-opacity-80: 0.8;
+  --sentinel-opacity-90: 0.9;
+  --sentinel-opacity-100: 1;
+
+  /* ============================================
+     BLUR EFFECTS
+     ============================================ */
+  --sentinel-blur-sm: 4px;
+  --sentinel-blur-md: 12px;
+  --sentinel-blur-lg: 20px;
+  --sentinel-blur-xl: 40px;
+}
+
+/* ============================================
+   LIGHT MODE OVERRIDES
+   ============================================ */
+body:not(.dark-mode) {
+  --sentinel-bg-primary: #f8f9fa;
+  --sentinel-bg-secondary: #ffffff;
+  --sentinel-bg-tertiary: #e9ecef;
+  --sentinel-bg-elevated: rgba(0, 0, 0, 0.02);
+  --sentinel-bg-glass: rgba(255, 255, 255, 0.8);
+
+  --sentinel-text-primary: #0a0e27;
+  --sentinel-text-secondary: rgba(10, 14, 39, 0.7);
+  --sentinel-text-tertiary: rgba(10, 14, 39, 0.5);
+  --sentinel-text-disabled: rgba(10, 14, 39, 0.3);
+  --sentinel-text-inverse: #ffffff;
+
+  --sentinel-border-color: rgba(0, 0, 0, 0.1);
+  --sentinel-border-color-hover: rgba(108, 92, 231, 0.3);
+  --sentinel-border-color-focus: rgba(108, 92, 231, 0.5);
+
+  --sentinel-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --sentinel-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --sentinel-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --sentinel-shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Text Colors */
+.sentinel-text-primary { color: var(--sentinel-text-primary); }
+.sentinel-text-secondary { color: var(--sentinel-text-secondary); }
+.sentinel-text-tertiary { color: var(--sentinel-text-tertiary); }
+.sentinel-text-success { color: var(--sentinel-success); }
+.sentinel-text-warning { color: var(--sentinel-warning); }
+.sentinel-text-danger { color: var(--sentinel-danger); }
+.sentinel-text-info { color: var(--sentinel-info); }
+
+/* Background Colors */
+.sentinel-bg-primary { background: var(--sentinel-primary); }
+.sentinel-bg-secondary { background: var(--sentinel-secondary); }
+.sentinel-bg-success { background: var(--sentinel-success); }
+.sentinel-bg-warning { background: var(--sentinel-warning); }
+.sentinel-bg-danger { background: var(--sentinel-danger); }
+.sentinel-bg-glass { background: var(--sentinel-bg-glass); }
+
+/* Gradients */
+.sentinel-gradient-primary { background: var(--sentinel-gradient-primary); }
+.sentinel-gradient-cyber { background: var(--sentinel-gradient-cyber); }
+.sentinel-gradient-alert { background: var(--sentinel-gradient-alert); }
+.sentinel-gradient-success { background: var(--sentinel-gradient-success); }
+
+/* Shadows */
+.sentinel-shadow-sm { box-shadow: var(--sentinel-shadow-sm); }
+.sentinel-shadow-md { box-shadow: var(--sentinel-shadow-md); }
+.sentinel-shadow-lg { box-shadow: var(--sentinel-shadow-lg); }
+.sentinel-shadow-xl { box-shadow: var(--sentinel-shadow-xl); }
+.sentinel-shadow-glow { box-shadow: var(--sentinel-shadow-glow); }
+
+/* Border Radius */
+.sentinel-rounded-sm { border-radius: var(--sentinel-radius-sm); }
+.sentinel-rounded-md { border-radius: var(--sentinel-radius-md); }
+.sentinel-rounded-lg { border-radius: var(--sentinel-radius-lg); }
+.sentinel-rounded-xl { border-radius: var(--sentinel-radius-xl); }
+.sentinel-rounded-full { border-radius: var(--sentinel-radius-full); }
+
+/* Transitions */
+.sentinel-transition { transition: all var(--sentinel-transition-base); }
+.sentinel-transition-fast { transition: all var(--sentinel-transition-fast); }
+.sentinel-transition-slow { transition: all var(--sentinel-transition-slow); }

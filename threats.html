@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threat Intelligence - GPSWise Aero</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f23">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  
+  <!-- Sentinel UI Design System -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="playback-ui.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="nav-placeholder"></div>
+  
+  <div class="container">
+    <header class="page-header">
+      <h1><i class="fas fa-shield-alt"></i> Threat Intelligence</h1>
+      <p>Real-time GPS interference monitoring and threat analysis</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Global Threat Level -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-globe"></i> Global Threat Level</h3>
+        <div class="threat-level-display">
+          <div class="threat-level-meter">
+            <div class="threat-level-fill" id="globalThreatLevel" style="width: 65%;"></div>
+          </div>
+          <div class="threat-level-info">
+            <span class="threat-level-value">ELEVATED</span>
+            <span class="threat-level-percentage">65%</span>
+          </div>
+        </div>
+        <div class="threat-level-description">
+          Current global GPS interference activity is elevated. Multiple hotspots detected in Eastern Europe, Middle East, and East Asia.
+        </div>
+      </section>
+
+      <!-- Active Threats Map -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-map-marked-alt"></i> Active Threats Map</h3>
+        <div id="threatMap" style="height: 450px; border-radius: 12px; overflow: hidden;"></div>
+        <div class="map-legend">
+          <div class="legend-item"><span class="legend-dot" style="background: #dc143c;"></span> Critical (90%+)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: #ff6b6b;"></span> High (70-89%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: #feca57;"></span> Medium (40-69%)</div>
+          <div class="legend-item"><span class="legend-dot" style="background: #48dbfb;"></span> Low (<40%)</div>
+        </div>
+      </section>
+
+      <!-- Threat Feed -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-rss"></i> Live Threat Feed</h3>
+        <div id="threatFeed" class="threat-feed"></div>
+      </section>
+
+      <!-- Threat Categories -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-layer-group"></i> Threat Categories</h3>
+        <div class="threat-categories">
+          <div class="category-item">
+            <div class="category-icon" style="background: rgba(255, 107, 107, 0.2);">
+              <i class="fas fa-user-secret" style="color: #ff6b6b;"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-name">Spoofing</div>
+              <div class="category-count">47 active</div>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-icon" style="background: rgba(254, 202, 87, 0.2);">
+              <i class="fas fa-signal-slash" style="color: #feca57;"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-name">Jamming</div>
+              <div class="category-count">32 active</div>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-icon" style="background: rgba(108, 92, 231, 0.2);">
+              <i class="fas fa-broadcast-tower" style="color: #6c5ce7;"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-name">Meaconing</div>
+              <div class="category-count">8 active</div>
+            </div>
+          </div>
+          <div class="category-item">
+            <div class="category-icon" style="background: rgba(72, 219, 251, 0.2);">
+              <i class="fas fa-redo" style="color: #48dbfb;"></i>
+            </div>
+            <div class="category-info">
+              <div class="category-name">Replay</div>
+              <div class="category-count">5 active</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Actors -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-users"></i> Known Threat Actors</h3>
+        <div class="threat-actors-grid">
+          <div class="actor-card">
+            <div class="actor-header">
+              <div class="actor-avatar">🇷🇺</div>
+              <div>
+                <div class="actor-name">State Actor - Russia</div>
+                <div class="actor-status active">Active</div>
+              </div>
+            </div>
+            <div class="actor-stats">
+              <div class="actor-stat">
+                <span>Incidents:</span>
+                <strong>127</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Last Seen:</span>
+                <strong>2 hours ago</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Threat Level:</span>
+                <strong style="color: #ff6b6b;">High</strong>
+              </div>
+            </div>
+            <div class="actor-methods">
+              <span class="method-badge">Spoofing</span>
+              <span class="method-badge">Jamming</span>
+              <span class="method-badge">EW</span>
+            </div>
+          </div>
+
+          <div class="actor-card">
+            <div class="actor-header">
+              <div class="actor-avatar">🇮🇷</div>
+              <div>
+                <div class="actor-name">State Actor - Iran</div>
+                <div class="actor-status active">Active</div>
+              </div>
+            </div>
+            <div class="actor-stats">
+              <div class="actor-stat">
+                <span>Incidents:</span>
+                <strong>98</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Last Seen:</span>
+                <strong>5 hours ago</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Threat Level:</span>
+                <strong style="color: #dc143c;">Critical</strong>
+              </div>
+            </div>
+            <div class="actor-methods">
+              <span class="method-badge">Spoofing</span>
+              <span class="method-badge">Jamming</span>
+            </div>
+          </div>
+
+          <div class="actor-card">
+            <div class="actor-header">
+              <div class="actor-avatar">🇨🇳</div>
+              <div>
+                <div class="actor-name">State Actor - China</div>
+                <div class="actor-status active">Active</div>
+              </div>
+            </div>
+            <div class="actor-stats">
+              <div class="actor-stat">
+                <span>Incidents:</span>
+                <strong>84</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Last Seen:</span>
+                <strong>1 day ago</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Threat Level:</span>
+                <strong style="color: #ff6b6b;">High</strong>
+              </div>
+            </div>
+            <div class="actor-methods">
+              <span class="method-badge">Spoofing</span>
+              <span class="method-badge">Territorial</span>
+            </div>
+          </div>
+
+          <div class="actor-card">
+            <div class="actor-header">
+              <div class="actor-avatar">🇰🇵</div>
+              <div>
+                <div class="actor-name">State Actor - North Korea</div>
+                <div class="actor-status active">Active</div>
+              </div>
+            </div>
+            <div class="actor-stats">
+              <div class="actor-stat">
+                <span>Incidents:</span>
+                <strong>56</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Last Seen:</span>
+                <strong>3 hours ago</strong>
+              </div>
+              <div class="actor-stat">
+                <span>Threat Level:</span>
+                <strong style="color: #dc143c;">Critical</strong>
+              </div>
+            </div>
+            <div class="actor-methods">
+              <span class="method-badge">Jamming</span>
+              <span class="method-badge">Border</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Threat Intelligence Sources -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-database"></i> Intelligence Sources</h3>
+        <div class="sources-list">
+          <div class="source-item">
+            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+            <span>ICAO GPS Interference Database</span>
+            <span class="source-status">Connected</span>
+          </div>
+          <div class="source-item">
+            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+            <span>IMO Maritime Safety Reports</span>
+            <span class="source-status">Connected</span>
+          </div>
+          <div class="source-item">
+            <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+            <span>FAA NOTAM System</span>
+            <span class="source-status">Connected</span>
+          </div>
+          <div class="source-item">
+            <i class="fas fa-exclamation-triangle" style="color: var(--warning-color);"></i>
+            <span>EASA Safety Bulletins</span>
+            <span class="source-status">Limited</span>
+          </div>
+          <div class="source-item">
+            <i class="fas fa-times-circle" style="color: var(--danger-color);"></i>
+            <span>Military Intelligence Feed</span>
+            <span class="source-status">Offline</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommendations -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-lightbulb"></i> Recommendations</h3>
+        <div class="recommendations-list">
+          <div class="recommendation-item high">
+            <i class="fas fa-exclamation-circle"></i>
+            <div>
+              <strong>Avoid Persian Gulf Region</strong>
+              <p>High spoofing activity detected. Use backup navigation systems.</p>
+            </div>
+          </div>
+          <div class="recommendation-item medium">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <strong>Monitor Black Sea Operations</strong>
+              <p>Increased jamming near Crimea. Enhanced monitoring recommended.</p>
+            </div>
+          </div>
+          <div class="recommendation-item low">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>Update Detection Algorithms</strong>
+              <p>New spoofing patterns identified. Algorithm update available.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="alert-system.js"></script>
+  <script src="playback-system.js"></script>
+  <script src="pwa-installer.js"></script>
+  <script src="threats.js"></script>
+  <script>
+    fetch('navigation.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+    
+    // Load playback controls
+    fetch('playback-controls.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+      });
+  </script>
+</body>
+</html>

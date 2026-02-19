@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - GPSWise Aero</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f0f23">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Sentinel UI Design System -->
+  <link rel="stylesheet" href="sentinel-tokens.css">
+  <link rel="stylesheet" href="sentinel-components.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="playback-ui.css">
+</head>
+<body>
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+  
+  <div id="nav-placeholder"></div>
+  
+  <div class="container">
+    <header class="page-header">
+      <h1><i class="fas fa-file-alt"></i> Reports & Documentation</h1>
+      <p>Generate professional reports and export system data</p>
+    </header>
+
+    <main class="dashboard">
+      <!-- Quick Actions -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-bolt"></i> Quick Actions</h3>
+        <div class="quick-actions-grid">
+          <button class="action-card" onclick="reports.generateReport('incident')">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Incident Report</span>
+          </button>
+          <button class="action-card" onclick="reports.generateReport('performance')">
+            <i class="fas fa-chart-line"></i>
+            <span>Performance Report</span>
+          </button>
+          <button class="action-card" onclick="reports.generateReport('compliance')">
+            <i class="fas fa-check-square"></i>
+            <span>Compliance Report</span>
+          </button>
+          <button class="action-card" onclick="reports.exportData('csv')">
+            <i class="fas fa-file-csv"></i>
+            <span>Export CSV</span>
+          </button>
+          <button class="action-card" onclick="reports.exportData('json')">
+            <i class="fas fa-file-code"></i>
+            <span>Export JSON</span>
+          </button>
+          <button class="action-card" onclick="reports.exportData('pdf')">
+            <i class="fas fa-file-pdf"></i>
+            <span>Export PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Report Builder -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-tools"></i> Custom Report Builder</h3>
+        <div class="report-builder">
+          <div class="builder-row">
+            <div class="builder-field">
+              <label>Report Title</label>
+              <input type="text" class="form-control" placeholder="GPS Security Analysis Report" id="reportTitle">
+            </div>
+            <div class="builder-field">
+              <label>Report Type</label>
+              <select class="form-control" id="reportType">
+                <option>Incident Report</option>
+                <option>Performance Analysis</option>
+                <option>Threat Intelligence</option>
+                <option>Compliance Audit</option>
+                <option>Executive Summary</option>
+                <option>Technical Analysis</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="builder-row">
+            <div class="builder-field">
+              <label>Date Range</label>
+              <select class="form-control" id="reportDateRange">
+                <option>Last 24 Hours</option>
+                <option>Last 7 Days</option>
+                <option>Last 30 Days</option>
+                <option>Last Quarter</option>
+                <option>Last Year</option>
+                <option>Custom Range</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label>Format</label>
+              <select class="form-control" id="reportFormat">
+                <option>PDF Document</option>
+                <option>Excel Spreadsheet</option>
+                <option>Word Document</option>
+                <option>HTML Report</option>
+                <option>JSON Data</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="builder-section">
+            <label>Include Sections</label>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" checked> Executive Summary</label>
+              <label><input type="checkbox" checked> Threat Overview</label>
+              <label><input type="checkbox" checked> Detection Statistics</label>
+              <label><input type="checkbox" checked> Geographic Analysis</label>
+              <label><input type="checkbox"> Detailed Incidents</label>
+              <label><input type="checkbox"> Performance Metrics</label>
+              <label><input type="checkbox"> Recommendations</label>
+              <label><input type="checkbox"> Appendices</label>
+            </div>
+          </div>
+
+          <div class="builder-actions">
+            <button class="btn btn-primary" onclick="reports.buildCustomReport()">
+              <i class="fas fa-file-export"></i> Generate Report
+            </button>
+            <button class="btn btn-outline" onclick="reports.previewReport()">
+              <i class="fas fa-eye"></i> Preview
+            </button>
+            <button class="btn btn-secondary" onclick="reports.saveTemplate()">
+              <i class="fas fa-save"></i> Save Template
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report History -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-history"></i> Recent Reports</h3>
+        <div class="reports-list" id="reportsList"></div>
+      </section>
+
+      <!-- Scheduled Reports -->
+      <section class="card">
+        <h3 class="card-header"><i class="fas fa-calendar-alt"></i> Scheduled Reports</h3>
+        <div class="scheduled-reports">
+          <div class="scheduled-item">
+            <div class="schedule-info">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Weekly Performance Report</strong>
+                <p>Every Monday at 9:00 AM</p>
+              </div>
+            </div>
+            <div class="schedule-actions">
+              <button class="btn btn-sm btn-outline"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="scheduled-item">
+            <div class="schedule-info">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Monthly Compliance Report</strong>
+                <p>1st of each month at 8:00 AM</p>
+              </div>
+            </div>
+            <div class="schedule-actions">
+              <button class="btn btn-sm btn-outline"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-success" style="width: 100%; margin-top: 15px;" onclick="reports.addSchedule()">
+            <i class="fas fa-plus"></i> Add Schedule
+          </button>
+        </div>
+      </section>
+
+      <!-- Report Templates -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-file-invoice"></i> Report Templates</h3>
+        <div class="templates-grid">
+          <div class="template-card">
+            <div class="template-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h4>Incident Report</h4>
+            <p>Detailed analysis of GPS interference incidents</p>
+            <button class="btn btn-outline" onclick="reports.useTemplate('incident')">Use Template</button>
+          </div>
+          <div class="template-card">
+            <div class="template-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h4>Performance Report</h4>
+            <p>System performance and detection metrics</p>
+            <button class="btn btn-outline" onclick="reports.useTemplate('performance')">Use Template</button>
+          </div>
+          <div class="template-card">
+            <div class="template-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4>Threat Intelligence</h4>
+            <p>Global threat landscape analysis</p>
+            <button class="btn btn-outline" onclick="reports.useTemplate('threat')">Use Template</button>
+          </div>
+          <div class="template-card">
+            <div class="template-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h4>Compliance Audit</h4>
+            <p>Regulatory compliance documentation</p>
+            <button class="btn btn-outline" onclick="reports.useTemplate('compliance')">Use Template</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Export Options -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <h3 class="card-header"><i class="fas fa-download"></i> Data Export</h3>
+        <div class="export-options">
+          <div class="export-section">
+            <h4>System Logs</h4>
+            <p>Export all system logs and events</p>
+            <div class="export-buttons">
+              <button class="btn btn-outline" onclick="reports.exportLogs('json')">
+                <i class="fas fa-file-code"></i> JSON
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportLogs('csv')">
+                <i class="fas fa-file-csv"></i> CSV
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportLogs('txt')">
+                <i class="fas fa-file-alt"></i> TXT
+              </button>
+            </div>
+          </div>
+          <div class="export-section">
+            <h4>Detection Data</h4>
+            <p>Export threat detection records</p>
+            <div class="export-buttons">
+              <button class="btn btn-outline" onclick="reports.exportDetections('json')">
+                <i class="fas fa-file-code"></i> JSON
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportDetections('csv')">
+                <i class="fas fa-file-csv"></i> CSV
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportDetections('xml')">
+                <i class="fas fa-file-code"></i> XML
+              </button>
+            </div>
+          </div>
+          <div class="export-section">
+            <h4>Statistics</h4>
+            <p>Export performance statistics</p>
+            <div class="export-buttons">
+              <button class="btn btn-outline" onclick="reports.exportStats('json')">
+                <i class="fas fa-file-code"></i> JSON
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportStats('xlsx')">
+                <i class="fas fa-file-excel"></i> Excel
+              </button>
+              <button class="btn btn-outline" onclick="reports.exportStats('pdf')">
+                <i class="fas fa-file-pdf"></i> PDF
+              </button>
+            </div>
+          </div>
+          <div class="export-section">
+            <h4>Complete Backup</h4>
+            <p>Export all system data</p>
+            <div class="export-buttons">
+              <button class="btn btn-primary" onclick="reports.exportComplete()">
+                <i class="fas fa-database"></i> Full Backup
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="sentinel-helpers.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="sentinel-helpers.js"></script>
+  <script src="alert-system.js"></script>
+  <script src="playback-system.js"></script>
+  <script src="pwa-installer.js"></script>
+  <script src="reports.js"></script>
+  <script>
+    fetch('navigation.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+      });
+    
+    // Load playback controls
+    fetch('playback-controls.html')
+      .then(response => response.text())
+      .then(data => {
+        document.body.insertAdjacentHTML('beforeend', data);
+      });
+  </script>
+</body>
+</html>

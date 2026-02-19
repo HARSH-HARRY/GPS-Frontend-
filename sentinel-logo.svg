@@ -1,0 +1,56 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="url(#gradient1)" opacity="0.1"/>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c5ce7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#48dbfb;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shield Shape -->
+  <path d="M 100 30 L 140 50 L 140 100 Q 140 140 100 160 Q 60 140 60 100 L 60 50 Z" 
+        fill="url(#gradient2)" 
+        stroke="#48dbfb" 
+        stroke-width="2"/>
+  
+  <!-- Inner Shield Detail -->
+  <path d="M 100 45 L 130 60 L 130 100 Q 130 130 100 145 Q 70 130 70 100 L 70 60 Z" 
+        fill="none" 
+        stroke="rgba(255,255,255,0.3)" 
+        stroke-width="1.5"/>
+  
+  <!-- Radar Scan Lines -->
+  <circle cx="100" cy="95" r="25" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+  <circle cx="100" cy="95" r="35" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+  <circle cx="100" cy="95" r="45" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+  
+  <!-- Center Dot -->
+  <circle cx="100" cy="95" r="4" fill="#48dbfb">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Radar Sweep Line -->
+  <line x1="100" y1="95" x2="100" y2="50" stroke="#48dbfb" stroke-width="2" opacity="0.6">
+    <animateTransform
+      attributeName="transform"
+      attributeType="XML"
+      type="rotate"
+      from="0 100 95"
+      to="360 100 95"
+      dur="3s"
+      repeatCount="indefinite"/>
+  </line>
+  
+  <!-- Corner Accents -->
+  <path d="M 55 45 L 55 55 L 65 55" fill="none" stroke="#48dbfb" stroke-width="2" opacity="0.5"/>
+  <path d="M 145 45 L 145 55 L 135 55" fill="none" stroke="#48dbfb" stroke-width="2" opacity="0.5"/>
+  <path d="M 55 145 L 55 135 L 65 135" fill="none" stroke="#48dbfb" stroke-width="2" opacity="0.5"/>
+  <path d="M 145 145 L 145 135 L 135 135" fill="none" stroke="#48dbfb" stroke-width="2" opacity="0.5"/>
+</svg>

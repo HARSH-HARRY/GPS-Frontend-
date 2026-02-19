@@ -1,0 +1,689 @@
+/**
+ * Sentinel UI - Component Library
+ * Version: 1.0.0
+ * Modern components for GPS security monitoring
+ */
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.sentinel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sentinel-space-2);
+  padding: var(--sentinel-space-3) var(--sentinel-space-6);
+  border-radius: var(--sentinel-radius-md);
+  font-family: var(--sentinel-font-primary);
+  font-size: var(--sentinel-text-base);
+  font-weight: var(--sentinel-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--sentinel-transition-base);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sentinel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary Button */
+.sentinel-btn-primary {
+  background: var(--sentinel-gradient-primary);
+  color: white;
+  box-shadow: var(--sentinel-shadow-md);
+}
+
+.sentinel-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sentinel-shadow-lg), var(--sentinel-shadow-glow);
+}
+
+.sentinel-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button */
+.sentinel-btn-secondary {
+  background: var(--sentinel-gradient-cyber);
+  color: white;
+  box-shadow: var(--sentinel-shadow-md);
+}
+
+.sentinel-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sentinel-shadow-lg);
+}
+
+/* Ghost Button */
+.sentinel-btn-ghost {
+  background: transparent;
+  border: 2px solid var(--sentinel-primary);
+  color: var(--sentinel-primary);
+}
+
+.sentinel-btn-ghost:hover {
+  background: rgba(108, 92, 231, 0.1);
+  border-color: var(--sentinel-secondary);
+  color: var(--sentinel-secondary);
+}
+
+/* Danger Button */
+.sentinel-btn-danger {
+  background: var(--sentinel-gradient-alert);
+  color: white;
+  box-shadow: var(--sentinel-shadow-md);
+}
+
+.sentinel-btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sentinel-shadow-lg), var(--sentinel-shadow-alert);
+}
+
+/* Success Button */
+.sentinel-btn-success {
+  background: var(--sentinel-gradient-success);
+  color: white;
+  box-shadow: var(--sentinel-shadow-md);
+}
+
+.sentinel-btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sentinel-shadow-lg), var(--sentinel-shadow-success);
+}
+
+/* Button Sizes */
+.sentinel-btn-sm {
+  padding: var(--sentinel-space-2) var(--sentinel-space-4);
+  font-size: var(--sentinel-text-sm);
+}
+
+.sentinel-btn-lg {
+  padding: var(--sentinel-space-4) var(--sentinel-space-8);
+  font-size: var(--sentinel-text-lg);
+}
+
+/* Ripple Effect */
+.sentinel-btn-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.sentinel-btn-ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+
+.sentinel-card {
+  background: var(--sentinel-bg-glass);
+  backdrop-filter: blur(var(--sentinel-blur-lg));
+  border: 1px solid var(--sentinel-border-color);
+  border-radius: var(--sentinel-radius-lg);
+  padding: var(--sentinel-space-6);
+  box-shadow: var(--sentinel-shadow-md);
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sentinel-shadow-lg);
+  border-color: var(--sentinel-border-color-hover);
+}
+
+.sentinel-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--sentinel-space-3);
+  margin-bottom: var(--sentinel-space-4);
+  font-size: var(--sentinel-text-lg);
+  font-weight: var(--sentinel-weight-semibold);
+  color: var(--sentinel-text-primary);
+}
+
+.sentinel-card-body {
+  color: var(--sentinel-text-secondary);
+}
+
+.sentinel-card-footer {
+  margin-top: var(--sentinel-space-4);
+  padding-top: var(--sentinel-space-4);
+  border-top: 1px solid var(--sentinel-border-color);
+}
+
+/* Card Variants */
+.sentinel-card-elevated {
+  background: var(--sentinel-bg-elevated);
+  box-shadow: var(--sentinel-shadow-xl);
+}
+
+.sentinel-card-glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sentinel-card-gradient {
+  position: relative;
+  background: var(--sentinel-bg-secondary);
+  border-radius: var(--sentinel-radius-lg);
+  padding: 2px;
+  background: var(--sentinel-gradient-primary);
+}
+
+.sentinel-card-gradient-inner {
+  background: var(--sentinel-bg-secondary);
+  border-radius: calc(var(--sentinel-radius-lg) - 2px);
+  padding: var(--sentinel-space-6);
+}
+
+/* ============================================
+   STATUS INDICATORS
+   ============================================ */
+
+.sentinel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sentinel-space-2);
+  padding: var(--sentinel-space-2) var(--sentinel-space-4);
+  border-radius: var(--sentinel-radius-full);
+  font-size: var(--sentinel-text-sm);
+  font-weight: var(--sentinel-weight-semibold);
+  line-height: 1;
+}
+
+.sentinel-status-safe {
+  background: rgba(38, 222, 129, 0.2);
+  color: var(--sentinel-success);
+  border: 1px solid var(--sentinel-success);
+}
+
+.sentinel-status-warning {
+  background: rgba(254, 202, 87, 0.2);
+  color: var(--sentinel-warning);
+  border: 1px solid var(--sentinel-warning);
+}
+
+.sentinel-status-danger {
+  background: rgba(255, 107, 107, 0.2);
+  color: var(--sentinel-danger);
+  border: 1px solid var(--sentinel-danger);
+  animation: sentinel-pulse 2s ease-in-out infinite;
+}
+
+.sentinel-status-info {
+  background: rgba(72, 219, 251, 0.2);
+  color: var(--sentinel-info);
+  border: 1px solid var(--sentinel-info);
+}
+
+/* Status Dot */
+.sentinel-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.sentinel-status-dot-safe {
+  background: var(--sentinel-success);
+  box-shadow: 0 0 8px var(--sentinel-success);
+}
+
+.sentinel-status-dot-warning {
+  background: var(--sentinel-warning);
+  box-shadow: 0 0 8px var(--sentinel-warning);
+}
+
+.sentinel-status-dot-danger {
+  background: var(--sentinel-danger);
+  box-shadow: 0 0 8px var(--sentinel-danger);
+  animation: sentinel-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+
+.sentinel-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--sentinel-space-2);
+  border-radius: var(--sentinel-radius-full);
+  font-size: var(--sentinel-text-xs);
+  font-weight: var(--sentinel-weight-bold);
+  line-height: 1;
+  background: var(--sentinel-danger);
+  color: white;
+}
+
+.sentinel-badge-primary {
+  background: var(--sentinel-primary);
+}
+
+.sentinel-badge-success {
+  background: var(--sentinel-success);
+}
+
+.sentinel-badge-warning {
+  background: var(--sentinel-warning);
+}
+
+/* ============================================
+   PROGRESS BARS
+   ============================================ */
+
+.sentinel-progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--sentinel-radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.sentinel-progress-bar {
+  height: 100%;
+  background: var(--sentinel-gradient-primary);
+  border-radius: var(--sentinel-radius-full);
+  transition: width var(--sentinel-transition-slow);
+  position: relative;
+  overflow: hidden;
+}
+
+.sentinel-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: sentinel-shimmer 2s infinite;
+}
+
+/* Circular Progress */
+.sentinel-progress-circular {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--sentinel-secondary) 0deg,
+    var(--sentinel-secondary) calc(var(--progress, 0) * 3.6deg),
+    rgba(255, 255, 255, 0.1) calc(var(--progress, 0) * 3.6deg)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sentinel-progress-circular::before {
+  content: '';
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--sentinel-bg-secondary);
+}
+
+.sentinel-progress-circular-value {
+  position: relative;
+  z-index: 1;
+  font-size: var(--sentinel-text-2xl);
+  font-weight: var(--sentinel-weight-bold);
+  color: var(--sentinel-text-primary);
+}
+
+/* ============================================
+   ALERTS & NOTIFICATIONS
+   ============================================ */
+
+.sentinel-alert {
+  padding: var(--sentinel-space-4);
+  border-radius: var(--sentinel-radius-md);
+  border-left: 4px solid;
+  display: flex;
+  align-items: start;
+  gap: var(--sentinel-space-3);
+  animation: sentinel-slide-up 0.3s ease-out;
+}
+
+.sentinel-alert-success {
+  background: rgba(38, 222, 129, 0.1);
+  border-color: var(--sentinel-success);
+  color: var(--sentinel-success);
+}
+
+.sentinel-alert-warning {
+  background: rgba(254, 202, 87, 0.1);
+  border-color: var(--sentinel-warning);
+  color: var(--sentinel-warning);
+}
+
+.sentinel-alert-danger {
+  background: rgba(255, 107, 107, 0.1);
+  border-color: var(--sentinel-danger);
+  color: var(--sentinel-danger);
+}
+
+.sentinel-alert-info {
+  background: rgba(72, 219, 251, 0.1);
+  border-color: var(--sentinel-info);
+  color: var(--sentinel-info);
+}
+
+/* Toast Notification */
+.sentinel-toast {
+  position: fixed;
+  top: var(--sentinel-space-6);
+  right: var(--sentinel-space-6);
+  min-width: 300px;
+  max-width: 400px;
+  background: var(--sentinel-bg-secondary);
+  border-radius: var(--sentinel-radius-md);
+  padding: var(--sentinel-space-4);
+  box-shadow: var(--sentinel-shadow-xl);
+  animation: sentinel-slide-in-right 0.3s ease-out;
+  z-index: var(--sentinel-z-notification);
+  border: 1px solid var(--sentinel-border-color);
+}
+
+.sentinel-toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--sentinel-primary);
+  border-radius: 0 0 var(--sentinel-radius-md) var(--sentinel-radius-md);
+  animation: sentinel-toast-progress 5s linear;
+}
+
+/* ============================================
+   FORMS
+   ============================================ */
+
+.sentinel-input {
+  width: 100%;
+  padding: var(--sentinel-space-3) var(--sentinel-space-4);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sentinel-border-color);
+  border-radius: var(--sentinel-radius-md);
+  color: var(--sentinel-text-primary);
+  font-family: var(--sentinel-font-primary);
+  font-size: var(--sentinel-text-base);
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-input:focus {
+  outline: none;
+  border-color: var(--sentinel-primary);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sentinel-input::placeholder {
+  color: var(--sentinel-text-tertiary);
+}
+
+/* Select */
+.sentinel-select {
+  width: 100%;
+  padding: var(--sentinel-space-3) var(--sentinel-space-4);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--sentinel-border-color);
+  border-radius: var(--sentinel-radius-md);
+  color: var(--sentinel-text-primary);
+  font-family: var(--sentinel-font-primary);
+  font-size: var(--sentinel-text-base);
+  cursor: pointer;
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-select:focus {
+  outline: none;
+  border-color: var(--sentinel-primary);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+}
+
+/* Checkbox */
+.sentinel-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sentinel-border-color);
+  border-radius: var(--sentinel-radius-sm);
+  cursor: pointer;
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-checkbox:checked {
+  background: var(--sentinel-primary);
+  border-color: var(--sentinel-primary);
+}
+
+/* Toggle Switch */
+.sentinel-toggle {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--sentinel-radius-full);
+  cursor: pointer;
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: all var(--sentinel-transition-base);
+}
+
+.sentinel-toggle.active {
+  background: var(--sentinel-primary);
+}
+
+.sentinel-toggle.active::after {
+  transform: translateX(24px);
+}
+
+/* ============================================
+   TOOLTIPS
+   ============================================ */
+
+.sentinel-tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.sentinel-tooltip-content {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: var(--sentinel-space-2) var(--sentinel-space-3);
+  background: var(--sentinel-bg-secondary);
+  border: 1px solid var(--sentinel-border-color);
+  border-radius: var(--sentinel-radius-sm);
+  font-size: var(--sentinel-text-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--sentinel-transition-base);
+  z-index: var(--sentinel-z-tooltip);
+  box-shadow: var(--sentinel-shadow-lg);
+}
+
+.sentinel-tooltip:hover .sentinel-tooltip-content {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================ */
+
+.sentinel-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--sentinel-primary);
+  border-radius: 50%;
+  animation: sentinel-spin 0.8s linear infinite;
+}
+
+.sentinel-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: sentinel-skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--sentinel-radius-md);
+}
+
+.sentinel-skeleton-text {
+  height: 16px;
+  margin-bottom: var(--sentinel-space-2);
+}
+
+.sentinel-skeleton-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* ============================================
+   FLOATING ACTION BUTTON
+   ============================================ */
+
+.sentinel-fab {
+  position: fixed;
+  bottom: var(--sentinel-space-8);
+  right: var(--sentinel-space-8);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sentinel-gradient-primary);
+  color: white;
+  border: none;
+  box-shadow: var(--sentinel-shadow-lg), var(--sentinel-shadow-glow);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--sentinel-text-2xl);
+  transition: all var(--sentinel-transition-base);
+  z-index: var(--sentinel-z-fixed);
+}
+
+.sentinel-fab:hover {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: var(--sentinel-shadow-xl), var(--sentinel-shadow-glow-lg);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes sentinel-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes sentinel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sentinel-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sentinel-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sentinel-slide-in-right {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sentinel-toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@keyframes sentinel-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
